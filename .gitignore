@@ -13,10 +13,15 @@ secrets/
 !environments/.env.alone
 
 # --- Données générées pendant les exercices ---
-work/output/
+work/output/*
 work/curategpt/
 # Les dossiers vides restent dans le dépôt grâce à un fichier .gitkeep
 # (work/input/.gitkeep, par exemple)
+# Caches et sorties produits par les exercices
+work/.litellm_cache/
+!work/output/.gitkeep
+work/curategpt/
+teacher/*
 
 # Cache litellm (réponses LLM rejouées)
 work/.litellm_cache/
