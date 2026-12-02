@@ -1,3 +1,19 @@
+# Ontological AI Training Lab — trois images indépendantes :
+#   outils     LinkML + OntoGPT + Jupyter   (Dockerfile)
+#   curategpt  CurateGPT + DRAGON-AI        (Dockerfile.curategpt)
+#   learner    OntoLearner                  (Dockerfile.learner)
+#
+# Changements par rapport à la version précédente :
+#  - volumes nommés pour les caches (ontogpt_data, hf_cache) : avec
+#    `docker compose run --rm`, le conteneur est détruit à chaque commande ;
+#    sans volume, les ontologies et les modèles seraient retéléchargés à
+#    chaque fois ;
+#  - exercices montés en lecture seule dans curategpt et learner ;
+#  - Linux : les fichiers créés dans ./work appartiennent à root. Après la
+#    séance : sudo chown -R "$USER" work   (Docker Desktop sous Mac et
+#    Windows gère déjà les droits). Ne pas ajouter `user:` ici : les caches
+#    ci-dessus sont écrits dans /root.
+
 services:
 
   outils:
@@ -15,6 +31,8 @@ services:
       - ./work:/work
       - ./exercises:/work/exercises:ro
       - ./datasets:/work/datasets:ro
+      - ./scripts:/work/scripts:ro
+      - ontogpt_data:/root/.data
     stdin_open: true
     tty: true
 
@@ -29,9 +47,13 @@ services:
     environment:
       OPENAI_API_KEY:
       OLLAMA_HOST: http://ollama:11434
+      ANONYMIZED_TELEMETRY: "False"   # bug posthog de chromadb : messages d'erreur inutiles
     volumes:
       - ./work:/work
+      - ./exercises:/work/exercises:ro
       - curategpt_data:/work/curategpt
+      - curategpt_cache:/root/.cache  # modèle d'embeddings local, sinon retéléchargé à chaque run
+      - ontogpt_data:/root/.data
     stdin_open: true
     tty: true
 
@@ -46,9 +68,12 @@ services:
     environment:
       OPENAI_API_KEY:
       OLLAMA_HOST: http://ollama:11434
+      HF_HOME: /hf_cache
     volumes:
       - ./work:/work
+      - ./exercises:/work/exercises:ro
       - ./datasets:/work/datasets:ro
+      - hf_cache:/hf_cache
     stdin_open: true
     tty: true
 
@@ -67,3 +92,6 @@ services:
 volumes:
   ollama_data:
   curategpt_data:
+  curategpt_cache:
+  ontogpt_data:
+  hf_cache:

@@ -1,0 +1,20 @@
+source_document: Audit du paysage applicatif Vertalis (exemple)
+as_of_date: "2026-11-15"
+applications:
+  - name: BillingCore
+    description: Facturation clients
+    status: IN_PRODUCTION
+    criticality: CRITICAL
+    business_owner: Direction financière
+    support:
+      team_name: DSI Finance
+      provider: INTERNAL
+    processes:
+      - name: Facturation
+    dependencies:
+      - depends_on: DataHub
+        dependency_type: DATA
+        is_critical_flow: true
+  - name: DataHub
+    status: IN_PRODUCTION
+    criticality: HIGH

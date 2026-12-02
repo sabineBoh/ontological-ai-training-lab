@@ -1,0 +1,66 @@
+# ============================================================
+# Exercice 02 bis — OntoGPT : gabarit d'extraction « maladie »
+# Fichier : exercises/02-ontogpt/maladies/maladie_extraction.yaml
+#
+# Les descriptions de slots sont les CONSIGNES envoyées au LLM.
+# Symptome et Traitement sont ancrés sur HP et ChEBI (annotators) :
+# le premier lancement télécharge ces ontologies (plusieurs centaines
+# de Mo) dans le volume ontogpt_data.
+# ============================================================
+
+id: http://example.org/ontogpt/maladie_extraction
+name: maladie_extraction
+title: Modèle d'extraction « maladie »
+description: Extraire d'un court texte une maladie, ses symptômes et ses traitements.
+license: https://creativecommons.org/publicdomain/zero/1.0/
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  HP: http://purl.obolibrary.org/obo/HP_
+  MONDO: http://purl.obolibrary.org/obo/MONDO_
+  CHEBI: http://purl.obolibrary.org/obo/CHEBI_
+  maladie_extraction: http://example.org/ontogpt/maladie_extraction/
+
+default_prefix: maladie_extraction
+default_range: string
+
+imports:
+  - linkml:types
+  - core
+
+classes:
+
+  Maladie:
+    tree_root: true
+    is_a: NamedEntity
+    attributes:
+      nom:
+        description: Nom de la maladie, en anglais.
+      description:
+        description: Description de la maladie en une phrase.
+      symptomes:
+        description: >-
+          Symptômes cités dans le texte, en anglais, séparés par des
+          points-virgules. N'ajouter aucun symptôme absent du texte.
+        range: Symptome
+        multivalued: true
+      traitements:
+        description: >-
+          Médicaments ou molécules cités dans le texte, en anglais, séparés
+          par des points-virgules.
+        range: Traitement
+        multivalued: true
+
+  Symptome:
+    is_a: NamedEntity
+    id_prefixes:
+      - HP
+    annotations:
+      annotators: sqlite:obo:hp
+
+  Traitement:
+    is_a: NamedEntity
+    id_prefixes:
+      - CHEBI
+    annotations:
+      annotators: sqlite:obo:chebi

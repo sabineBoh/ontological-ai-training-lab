@@ -1,0 +1,50 @@
+id: http://example.org/maladies
+name: maladies
+title: Schéma minimal « maladies »
+description: Exercice M2 — décrire maladies, symptômes et traitements.
+license: https://creativecommons.org/publicdomain/zero/1.0/
+prefixes:
+  linkml: https://w3id.org/linkml/
+  mal: http://example.org/maladies/
+  schema: http://schema.org/
+  HP: http://purl.obolibrary.org/obo/HP_
+  MONDO: http://purl.obolibrary.org/obo/MONDO_
+default_prefix: mal
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Maladie:
+    description: Une maladie, décrite par son nom, ses symptômes et ses traitements.
+    tree_root: true
+    attributes:
+      id:
+        identifier: true
+        description: Identifiant (CURIE), par exemple MONDO:0007947
+        pattern: "^MONDO:\\d{7}$"
+      nom:
+        required: true
+        description: Nom de la maladie
+      symptomes:
+        range: Symptome
+        multivalued: true
+        inlined_as_list: true
+        description: Symptômes associés
+      traitements:
+        range: Traitement
+        multivalued: true
+        inlined_as_list: true
+        description: Traitements mentionnés
+  Symptome:
+    attributes:
+      id:
+        identifier: true
+        pattern: "^HP:\\d{7}$"
+      nom:
+        required: true
+  Traitement:
+    attributes:
+      nom:
+        required: true
+        description: Nom du traitement ou de la molécule

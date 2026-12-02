@@ -18,9 +18,10 @@ RUN uv venv /opt/venvs/curate
 RUN uv pip install --python /opt/venvs/curate/bin/python \
     torch --index-url https://download.pytorch.org/whl/cpu
 
-# 2) curategpt ensuite : torch est déjà satisfait
+# 2) curategpt ensuite : torch est déjà satisfait; psutil est requis par
+#    le duckdb_adapter de curategpt 0.2.4 mais non déclaré par ce paquet
 RUN uv pip install --python /opt/venvs/curate/bin/python \
-    --prerelease=allow curategpt
+    curategpt==0.2.4 psutil
 
 # 3) garde-fou : le build échoue si CUDA s'est glissé dans l'image
 RUN if uv pip list --python /opt/venvs/curate/bin/python | grep -Ei '^(nvidia|triton)'; then \

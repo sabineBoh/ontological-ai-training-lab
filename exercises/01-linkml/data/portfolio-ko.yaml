@@ -1,0 +1,10 @@
+as_of_date: pas-une-date
+applications:
+  - name: StockFlow
+    status: OBSOLETE
+    criticality: HIGH
+    dependencies:
+      - dependency_type: DATA
+  - name: ReportingHub
+    dependencies:
+      - depends_on: ApplicationInexistante

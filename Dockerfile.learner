@@ -1,0 +1,38 @@
+# ============================================================
+# OntoLearner — Python 3.11, PyTorch CPU
+# ontolearner est figé (==1.6.1) ; le build vérifie l'import.
+# ============================================================
+
+FROM python:3.11-slim
+
+ENV UV_LINK_MODE=copy \
+    UV_NO_CACHE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git curl build-essential ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir uv
+
+WORKDIR /work
+
+RUN uv venv /opt/venvs/learner
+
+# 1) torch CPU en premier : évite ~6 Go de bibliothèques GPU.
+#    ontolearner 1.6.1 exige torch>=2.8.0 : un torch==2.5.1 rend l'installation
+#    impossible (conflit vérifié avec uv). On fige donc 2.8.0 (build CPU).
+RUN uv pip install --python /opt/venvs/learner/bin/python \
+    "torch==2.8.0" --index-url https://download.pytorch.org/whl/cpu
+
+# 2) ontolearner ensuite
+RUN uv pip install --python /opt/venvs/learner/bin/python "ontolearner==1.6.1"
+
+# 3) garde-fous : pas de CUDA, et l'import fonctionne
+RUN if uv pip list --python /opt/venvs/learner/bin/python | grep -Ei '^(nvidia|triton)'; then \
+      echo 'ERREUR : paquets NVIDIA/triton detectes' >&2; exit 1; fi \
+ && /opt/venvs/learner/bin/python -c 'import ontolearner; print("ontolearner", ontolearner.__version__)'
+
+ENV PATH=/opt/venvs/learner/bin:${PATH}
+
+CMD ["bash"]

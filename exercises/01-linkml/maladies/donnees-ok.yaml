@@ -1,0 +1,9 @@
+id: MONDO:0007947
+nom: syndrome de Marfan
+symptomes:
+  - id: HP:0001166
+    nom: arachnodactylie
+  - id: HP:0001083
+    nom: ectopie du cristallin
+traitements:
+  - nom: bêtabloquants

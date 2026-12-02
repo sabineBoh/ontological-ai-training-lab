@@ -1,0 +1,24 @@
+# Un document YAML par objet, séparés par --- (une liste YAML unique est refusée par `curategpt index`).
+id: NovaStay
+object_type: Application
+description: Plateforme CRM en production depuis 2021, criticité critique, portée par la Direction Commerciale, support externalisé Atlas Services.
+---
+id: PaymentBridge
+object_type: Application
+description: Passerelle d'encaissement développée en interne, criticité critique, support interne équipe Middleware, s'appuie sur CardShield.
+---
+id: DataHub
+object_type: Application
+description: Hub de référentiels clients/articles/tarifs, criticité haute, support interne équipe Data.
+---
+id: FlowBus
+object_type: Application
+description: Middleware de messagerie entre NovaStay, StockFlow et BillingCore, criticité haute, exploitant TechnoRun.
+---
+id: StockFlow
+object_type: Application
+description: Gestion des stocks, déclarée obsolète par le comité d'architecture, à remplacer par Supply360.
+---
+id: Supply360
+object_type: Application
+description: Remplaçante de StockFlow, en pilote sur deux entrepôts, support mixte DSI interne + éditeur Northgate.
